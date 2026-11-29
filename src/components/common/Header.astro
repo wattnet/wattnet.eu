@@ -22,7 +22,7 @@ import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-trans
         shadow-sm"
 >
   <!-- Top navbar -->
-  <div class="container-custom slide-up flex items-center justify-between px-4 sm:px-6 py-3 lg:min-h-[4.5rem]">
+  <div class="container-custom slide-up flex items-center justify-between px-4 sm:px-6 py-3 xl:min-h-[4.5rem]">
     <!-- Logo -->
     <a href="/" class="flex items-center" aria-label="Go to homepage">
       <Image
@@ -39,7 +39,7 @@ import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-trans
     </a>
 
     <!-- Desktop navigation -->
-    <nav class="hidden lg:flex items-center space-x-8 text-lg">
+    <nav class="hidden xl:flex items-center space-x-8 text-lg">
       {pages.map((page) => (
         <a
           href={page.href}
@@ -60,7 +60,7 @@ import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-trans
     </nav>
 
     <!-- Right actions -->
-    <div class="flex items-center space-x-4">
+    <div class="flex items-center space-x-1 sm:space-x-4">
       <!-- GitHub -->
       <a
         href="https://github.com/wattnet"
@@ -127,7 +127,7 @@ import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-trans
       <!-- Desktop CTA -->
       <a
         href="/get-started"
-        class="hidden lg:inline-flex btn-outline px-[0.8rem]! py-[0.3rem]! text-sm border!"
+        class="hidden xl:inline-flex btn-outline px-[0.8rem]! py-[0.3rem]! text-sm border!"
       >
         Get Started
       </a>
@@ -135,7 +135,7 @@ import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-trans
       <!-- Mobile menu button -->
       <button
         @click="open = !open"
-        class="lg:hidden p-2 rounded-md transition-colors
+        class="xl:hidden p-2 rounded-md transition-colors
               text-secondary-600 hover:text-secondary-900
               dark:text-secondary-300 dark:hover:text-white
               focus:outline-hidden focus:ring-2 focus:ring-primary-500"
@@ -180,7 +180,7 @@ import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-trans
     x-show="open"
     x-transition
     x-cloak
-    class="lg:hidden w-full
+    class="xl:hidden w-full
           border-t border-secondary-200/60 dark:border-secondary-800/60"
   >
     <nav class="flex flex-col divide-y divide-secondary-200/50 dark:divide-secondary-800/50">
