@@ -121,9 +121,15 @@ const resolvedOgImage = ogImage ?? defaultOgImage;
           background: #94ce24;
           color: #1f2937;
           text-align: center;
-          padding: 0.3rem 1rem;
+          padding: 5px 1rem;
           font-size: 0.85rem;
+          line-height: 20px;
           font-weight: 500;
+        }
+
+        /* Own transition group, like the header: otherwise only the banner takes the root slide-up and a gap opens above the navbar */
+        .dev-banner-shell {
+          view-transition-name: banner;
         }
 
         .dev-banner strong {
