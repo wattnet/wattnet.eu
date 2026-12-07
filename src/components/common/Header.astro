@@ -13,8 +13,16 @@ import { Icon } from 'astro-icon/components';
 import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-transparent.png';
 ---
 
-<header
+<!-- The menu panel sits outside <header>: its view-transition-name would stop the panel's backdrop blur.
+     `contents` keeps the header sticky. -->
+<div
   x-data="{ open: false }"
+  :data-open="open"
+  @keydown.escape.window="open = false"
+  x-effect="document.documentElement.classList.toggle('max-xl:overflow-hidden', open)"
+  class="group contents"
+>
+<header
   class="sticky top-0 z-50
         bg-white/80 dark:bg-secondary-950/80
         backdrop-blur-xs
@@ -134,79 +142,55 @@ import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-trans
 
       <!-- Mobile menu button -->
       <button
+        type="button"
         @click="open = !open"
-        class="xl:hidden p-2 rounded-md transition-colors
+        :aria-expanded="open"
+        aria-expanded="false"
+        class="xl:hidden flex size-10 flex-col items-center justify-center gap-1.5 rounded-md transition-colors
               text-secondary-600 hover:text-secondary-900
               dark:text-secondary-300 dark:hover:text-white
               focus:outline-hidden focus:ring-2 focus:ring-primary-500"
         aria-label="Toggle menu"
       >
-        <svg
-          x-show="!open"
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-6 w-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"
-          />
-        </svg>
-        <svg
-          x-show="open"
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-6 w-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M6 18L18 6M6 6l12 12"
-          />
-        </svg>
+        <span class="h-0.5 w-5 bg-current transition-transform duration-300 group-data-open:translate-y-1 group-data-open:rotate-45"></span>
+        <span class="h-0.5 w-5 bg-current transition-transform duration-300 group-data-open:-translate-y-1 group-data-open:-rotate-45"></span>
       </button>
     </div>
   </div>
+</header>
 
-  <!-- Mobile expanded menu -->
+  <!-- Mobile fullscreen menu: covers the viewport, the bar stays on top -->
   <div
-    x-show="open"
-    x-transition
-    x-cloak
-    class="xl:hidden w-full
-          border-t border-secondary-200/60 dark:border-secondary-800/60"
+    class="xl:hidden fixed inset-0 z-40 overflow-y-auto overscroll-contain
+          flex flex-col px-6 pt-28 pb-[max(2rem,env(safe-area-inset-bottom))]
+          bg-white/70 dark:bg-secondary-950/70 backdrop-blur-xl
+          invisible opacity-0 transition-all duration-300
+          group-data-open:visible group-data-open:opacity-100"
   >
-    <nav class="flex flex-col divide-y divide-secondary-200/50 dark:divide-secondary-800/50">
-      {pages.map((page) => (
+    <nav class="mt-auto flex flex-col" aria-label="Mobile">
+      {pages.map((page, i) => (
         <a
           href={page.href}
           target={page.external ? '_blank' : undefined}
           rel={page.external ? 'noopener noreferrer' : undefined}
+          aria-current={Astro.url.pathname.startsWith(page.href) ? 'page' : undefined}
           @click="open = false"
-          class="px-6 py-2.5
-                text-base font-medium
-                bg-transparent hover:bg-transparent focus:bg-transparent active:bg-transparent
-                text-secondary-700 hover:text-primary-600
-                dark:text-secondary-200 dark:hover:text-primary-400
-                transition-colors"
+          style={`--delay: ${50 + i * 40}ms`}
+          class="py-3 border-t border-secondary-200 dark:border-secondary-800
+                text-[clamp(2rem,10vw,3.4rem)] leading-tight font-display font-semibold tracking-tight
+                text-secondary-700 hover:text-primary-600 aria-[current]:text-primary-600
+                dark:text-secondary-200 dark:hover:text-primary-400 dark:aria-[current]:text-primary-400
+                translate-y-6 opacity-0 transition duration-500
+                group-data-open:translate-y-0 group-data-open:opacity-100 group-data-open:delay-(--delay)"
         >
           {page.name}
         </a>
       ))}
-
-      <!-- CTA -->
-      <div class="px-6 py-4">
-        <a href="/get-started" @click="open = false" class="btn-outline w-full justify-center">
-          Get Started
-        </a>
-      </div>
     </nav>
+
+    <!-- CTA -->
+    <a href="/get-started" @click="open = false" class="btn-primary w-full shrink-0 mt-6 py-4! text-xl font-semibold">
+      Get Started
+    </a>
   </div>
-</header>
+</div>
