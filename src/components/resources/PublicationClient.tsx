@@ -109,7 +109,7 @@ export default function PublicationClient({ publications }: Props) {
                   ref={(el) => {
                     paragraphRefs.current[idx] = el;
                   }}
-                  className={`text-gray-800 dark:text-gray-300 text-sm leading-snug mb-2 break-words text-justify ${
+                  className={`text-gray-800 dark:text-gray-300 text-sm leading-snug mb-2 break-words sm:text-justify ${
                     !isExpanded ? 'line-clamp-4' : ''
                   }`}
                 >
