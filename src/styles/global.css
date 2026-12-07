@@ -263,9 +263,17 @@
     align-items: center;
     column-gap: 1rem;
   }
-  .card-compact > div { margin: 0; }
-  .card-compact > h3 { margin: 0; padding-right: 1.5rem; }
-  .card-compact > p { grid-column: 1 / -1; margin-top: 0.75rem; }
+  .card-compact > div {
+    margin: 0;
+  }
+  .card-compact > h3 {
+    margin: 0;
+    padding-right: 1.5rem;
+  }
+  .card-compact > p {
+    grid-column: 1 / -1;
+    margin-top: 0.75rem;
+  }
 
   /* Avatar beside the details instead of a tall centred column */
   .team-card {
@@ -275,5 +283,8 @@
     justify-items: start;
     text-align: left;
   }
-  .team-card > div { grid-row: span 3; margin: 0; }
+  .team-card > div {
+    grid-row: span 3;
+    margin: 0;
+  }
 }
