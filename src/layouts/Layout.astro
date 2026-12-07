@@ -141,7 +141,7 @@ const resolvedOgImage = ogImage ?? defaultOgImage;
           display: none;
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 760px) {
           .dev-banner .desktop-text {
             display: none;
           }
@@ -154,27 +154,22 @@ const resolvedOgImage = ogImage ?? defaultOgImage;
 
       {!hideBanner && (
         <div class="dev-banner-shell">
-          <div class="dev-banner" aria-hidden="true">
+          <div class="dev-banner">
             <span class="desktop-text">
-              <span>
-                The dashboard is <strong>now live</strong>.
-              </span>
-              <span class="ml-4">
-                This service is under <strong>active development</strong>.
-              </span>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://dashboard.wattnet.eu"
-                class="ml-4"
-              >
-                Open dashboard → <strong>dashboard.wattnet.eu</strong>
+              <a target="_blank" rel="noopener noreferrer" href="https://dashboard.wattnet.eu">
+                Open the dashboard → <strong>dashboard.wattnet.eu</strong>
+              </a>
+              <a target="_blank" rel="noopener noreferrer" href="https://developers.wattnet.eu" class="ml-6">
+                Create your free account → <strong>developers.wattnet.eu</strong>
               </a>
             </span>
             <span class="mobile-text">
-              Dashboard is <strong>live</strong>.{' '}
               <a target="_blank" rel="noopener noreferrer" href="https://dashboard.wattnet.eu">
-                Open →
+                <strong>dashboard.wattnet.eu</strong>
+              </a>
+              <span class="mx-2" aria-hidden="true">·</span>
+              <a target="_blank" rel="noopener noreferrer" href="https://developers.wattnet.eu">
+                <strong>developers.wattnet.eu</strong>
               </a>
             </span>
           </div>
