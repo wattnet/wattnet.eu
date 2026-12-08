@@ -184,11 +184,17 @@ export default function SoftwareClient() {
   }, []);
 
   if (loading) {
-    return <p className="text-center text-gray-400 text-sm">Loading repositories...</p>;
+    return (
+      <p className="text-center text-gray-500 dark:text-gray-400 text-sm">
+        Loading repositories...
+      </p>
+    );
   }
 
   if (!repos.length) {
-    return <p className="text-center text-gray-400 text-sm">No repositories found.</p>;
+    return (
+      <p className="text-center text-gray-500 dark:text-gray-400 text-sm">No repositories found.</p>
+    );
   }
 
   return (
@@ -209,7 +215,7 @@ export default function SoftwareClient() {
                   className="w-8 h-8 rounded-sm object-cover"
                 />
               </div>
-              <h3 className="text-black dark:text-white font-semibold text-base">
+              <h3 className="text-black dark:text-white font-extrabold text-base">
                 <a
                   href={repo.html_url}
                   target="_blank"
@@ -266,7 +272,7 @@ export default function SoftwareClient() {
                   {repo.stargazers_count}
                 </span>,
                 <span key="forks" className="flex items-center gap-1">
-                  <GitFork size={16} className="text-accent-600 dark:text-accent-400" />
+                  <GitFork size={16} className="text-accent-700 dark:text-accent-400" />
                   {repo.forks_count}
                 </span>,
                 <span key="issues" className="flex items-center gap-1">

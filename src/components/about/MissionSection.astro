@@ -50,13 +50,12 @@ const process = [
 
     <div
       class="max-w-5xl mx-auto"
-      x-data="{ active: 0 }"
-      x-init={`let intervalId = setInterval(() => active = (active + 1) % ${process.length}, 1800); $cleanup(() => clearInterval(intervalId))`}
+      x-data={`{ active: 0, timer: null, init() { this.timer = setInterval(() => (this.active = (this.active + 1) % ${process.length}), 1800) }, destroy() { clearInterval(this.timer) } }`}
     >
       <div class="grid sm:grid-cols-3 divide-x divide-y sm:divide-y-0 divide-secondary-200/60 dark:divide-secondary-800/60 border-y border-secondary-200/60 dark:border-secondary-800/60 bg-gray-100 dark:bg-gray-900/40">
         {process.map((stage, index) => (
           <div class="relative p-6 sm:p-8 text-center">
-            <span class="absolute top-6 right-6 sm:top-8 sm:right-8 text-xs font-mono font-medium text-gray-300 dark:text-gray-600 select-none">
+            <span class="absolute top-6 right-6 sm:top-8 sm:right-8 text-xs font-mono font-medium text-gray-600 dark:text-gray-400 select-none">
               {stage.step}
             </span>
             <div
@@ -77,7 +76,7 @@ const process = [
                 />
               </svg>
             </div>
-            <h3 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">{stage.title}</h3>
+            <h3 class="text-lg font-extrabold mb-2 text-gray-900 dark:text-white">{stage.title}</h3>
             <p class="text-sm text-gray-600 dark:text-gray-300">{stage.description}</p>
           </div>
         ))}

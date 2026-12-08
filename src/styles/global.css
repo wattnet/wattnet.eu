@@ -43,7 +43,7 @@
   --color-accent-900: #316814;
   --color-accent-950: #184f10;
 
-  --font-sans: 'Red Hat Text', system-ui, sans-serif;
+  --font-sans: 'Red Hat Display', system-ui, sans-serif;
   --font-display: 'Red Hat Display', system-ui, sans-serif;
   --font-mono: 'Red Hat Mono', ui-monospace, monospace;
 
@@ -209,19 +209,19 @@
   }
 
   h1 {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold;
+    @apply text-4xl md:text-5xl lg:text-6xl font-extrabold;
   }
 
   h2 {
-    @apply text-3xl lg:text-4xl font-bold;
+    @apply text-3xl lg:text-4xl font-extrabold;
   }
 
   h3 {
-    @apply text-2xl lg:text-3xl font-semibold;
+    @apply text-2xl lg:text-3xl font-extrabold;
   }
 
   h4 {
-    @apply text-xl lg:text-2xl font-semibold;
+    @apply text-xl lg:text-2xl font-extrabold;
   }
 
   p {
@@ -285,6 +285,10 @@
   }
   .team-card > div {
     grid-row: span 3;
+    align-self: center;
     margin: 0;
+  }
+  .team-card > a {
+    margin-top: 0.25rem;
   }
 }
