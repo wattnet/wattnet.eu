@@ -68,13 +68,13 @@ import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-trans
       </nav>
 
       <!-- Right actions -->
-      <div class="flex items-center space-x-1 sm:space-x-4">
+      <div class="flex items-center space-x-1 max-[22.5rem]:space-x-0 sm:space-x-4">
         <!-- GitHub -->
         <a
           href="https://github.com/wattnet"
           target="_blank"
           rel="noopener noreferrer"
-          class="p-2 rounded-full transition-colors
+          class="p-2 max-[22.5rem]:p-1.5 rounded-full transition-colors
               text-secondary-500 hover:text-primary-500
               dark:text-secondary-400 dark:hover:text-primary-400"
           aria-label="Go to Wattnet GitHub organization"
@@ -87,7 +87,7 @@ import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-trans
           href="https://hub.docker.com/u/wattnet"
           target="_blank"
           rel="noopener noreferrer"
-          class="p-2 rounded-full transition-colors
+          class="p-2 max-[22.5rem]:p-1.5 rounded-full transition-colors
               text-secondary-500 hover:text-primary-500
               dark:text-secondary-400 dark:hover:text-primary-400"
           aria-label="Go to Wattnet Docker Hub"
@@ -97,7 +97,7 @@ import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-trans
 
         <button
           x-on:click="darkMode = !darkMode"
-          class="p-2 rounded-full text-secondary-500 hover:text-secondary-700 dark:text-secondary-400 dark:hover:text-secondary-200 focus:outline-hidden focus:ring-2 focus:ring-primary-500"
+          class="p-2 max-[22.5rem]:p-1.5 rounded-full text-secondary-500 hover:text-secondary-700 dark:text-secondary-400 dark:hover:text-secondary-200 focus:outline-hidden focus:ring-2 focus:ring-primary-500"
           aria-label="Toggle dark mode"
         >
           <svg
