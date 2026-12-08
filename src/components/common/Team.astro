@@ -19,40 +19,46 @@ const people = [
     role: 'Lead Backend Developer & Service Maintainer',
     email: 'iglesias@ifca.es',
     orcid: 'https://orcid.org/0009-0007-7761-5600',
-    avatar: null,
+    avatar: jaimeAvatar,
   },
   {
     name: 'María Castrillo Melguizo',
     role: 'Environmental Data Modeling Expert',
     email: 'castrillo@ifca.es',
     orcid: 'https://orcid.org/0000-0001-7033-6907',
-    avatar: null,
+    avatar: mariaAvatar,
+    // the face is off centre in this photo
+    framing: 'scale-[1.3] origin-top-right',
   },
   {
     name: 'Álvaro López García',
     role: 'Technical Supervisor & Business Strategy',
     email: 'aloga@ifca.es',
     orcid: 'https://orcid.org/0000-0002-0013-4602',
-    avatar: null,
+    avatar: alvaroAvatar,
   },
   {
     name: 'Marta Obregón Ruiz',
     role: 'Frontend Developer & UX/UI Designer',
     email: 'obregonm@ifca.es',
     orcid: 'https://orcid.org/0009-0004-9750-7066',
-    avatar: null,
+    avatar: martaAvatar,
   },
   {
     name: 'Judith Sáinz-Pardo Díaz',
     role: 'Predictive Modeling & Estimation Data Scientist',
     email: 'sainzpardo@ifca.es',
     orcid: 'https://orcid.org/0000-0002-8387-578X',
-    avatar: null,
+    avatar: judithAvatar,
   },
 ];
 
 import { Image } from 'astro:assets';
-import jaimeAvatar from '../../assets/team/jaime-iglesias.jpg';
+import jaimeAvatar from '../../assets/team/jaime.jpg';
+import mariaAvatar from '../../assets/team/maria.jpg';
+import alvaroAvatar from '../../assets/team/alvaro.jpg';
+import martaAvatar from '../../assets/team/marta.png';
+import judithAvatar from '../../assets/team/judith.jpg';
 import orcidIcon from '../../assets/logos/external/orcid.svg';
 import ifcaBanner from '../../assets/profile-background.png';
 ---
@@ -135,33 +141,17 @@ import ifcaBanner from '../../assets/profile-background.png';
         <div class="team-card relative group flex flex-col items-center text-center p-6 w-full sm:w-1/2 md:w-1/3 xl:w-1/5">
           <!-- Avatar -->
           <div class="w-16 h-16 rounded-full overflow-hidden bg-primary-100 dark:bg-gray-800 flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-105">
-            {person.avatar ? (
-              <Image
-                src={person.avatar}
-                alt={`Avatar of ${person.name}`}
-                class="w-full h-full object-cover"
-                width={500}
-                height={500}
-              />
-            ) : (
-              <svg
-                class="w-8 h-8 text-primary-600 dark:text-primary-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.5"
-                  d="M5.121 17.804A4 4 0 0112 15a4 4 0 016.879 2.804M12 12a5 5 0 100-10 5 5 0 000 10z"
-                />
-              </svg>
-            )}
+            <Image
+              src={person.avatar}
+              alt={`Avatar of ${person.name}`}
+              class:list={['w-full h-full object-cover', person.framing]}
+              width={256}
+              height={256}
+            />
           </div>
 
           <!-- Content -->
-          <h3 class="text-[0.8rem] font-semibold text-gray-900 dark:text-white flex items-center justify-center gap-1.5">
+          <h3 class="text-[0.8rem] font-extrabold text-gray-900 dark:text-white flex items-center justify-center gap-1.5">
             {person.orcid ? (
               <a
                 href={person.orcid}
