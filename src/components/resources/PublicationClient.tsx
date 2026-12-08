@@ -70,7 +70,7 @@ export default function PublicationClient({ publications }: Props) {
           >
             {/* Left */}
             <div className="flex-1 px-5 py-5">
-              <h3 className="text-black dark:text-white font-extrabold text-base mb-2">
+              <h3 className="text-black dark:text-white font-semibold text-base mb-2">
                 <a
                   href={pub.links[0]?.url ?? '#'}
                   target="_blank"
@@ -93,7 +93,7 @@ export default function PublicationClient({ publications }: Props) {
                       href={a.orcid}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 font-extrabold hover:underline cursor-pointer"
+                      className="flex items-center gap-1.5 font-semibold hover:underline cursor-pointer"
                     >
                       <span>{a.name}</span>
                       <img src={orcidIcon.src} alt="ORCID" className="w-4.25 h-4.25" />

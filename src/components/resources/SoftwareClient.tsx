@@ -215,7 +215,7 @@ export default function SoftwareClient() {
                   className="w-8 h-8 rounded-sm object-cover"
                 />
               </div>
-              <h3 className="text-black dark:text-white font-extrabold text-base">
+              <h3 className="text-black dark:text-white font-semibold text-base">
                 <a
                   href={repo.html_url}
                   target="_blank"
