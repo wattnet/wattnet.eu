@@ -167,7 +167,11 @@ import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-trans
           invisible opacity-0 transition-all duration-300
           group-data-open:visible group-data-open:opacity-100"
   >
-    <nav class="mt-auto flex flex-col" aria-label="Mobile">
+    <!-- Links and button are sized by the screen height so they all fit; two columns on very short screens -->
+    <nav
+      class="mt-auto flex flex-col [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:gap-x-6"
+      aria-label="Mobile"
+    >
       {pages.map((page, i) => (
         <a
           href={page.href}
@@ -176,8 +180,8 @@ import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-trans
           aria-current={Astro.url.pathname.startsWith(page.href) ? 'page' : undefined}
           @click="open = false"
           style={`--delay: ${50 + i * 40}ms`}
-          class="py-3 border-t border-secondary-200 dark:border-secondary-800
-                text-[clamp(2rem,10vw,3.4rem)] leading-tight font-display font-extrabold tracking-tight
+          class="py-[clamp(0.25rem,1.2dvh,0.75rem)] border-t border-secondary-200 dark:border-secondary-800
+                text-[clamp(1.25rem,min(10vw,5.5dvh),3.4rem)] [@media(max-height:500px)]:text-2xl leading-tight font-display font-extrabold tracking-tight
                 text-secondary-700 hover:text-primary-600 aria-[current]:text-primary-600
                 dark:text-secondary-200 dark:hover:text-primary-400 dark:aria-[current]:text-primary-400
                 translate-y-6 opacity-0 transition duration-500
@@ -192,7 +196,7 @@ import wattnetLogo from '/src/assets/logos/wattnet/wattnet-logo-icon-color-trans
     <a
       href="/get-started"
       @click="open = false"
-      class="btn-primary w-full shrink-0 mt-6 py-4! text-xl font-extrabold"
+      class="btn-primary w-full shrink-0 mt-[clamp(0.75rem,2.5dvh,1.5rem)] py-[clamp(0.625rem,1.8dvh,1rem)]! text-xl font-extrabold"
     >
       Get started
     </a>
