@@ -174,7 +174,7 @@ export default function PublicationClient({ publications }: Props) {
                   return (
                     <div
                       key={tag.title}
-                      className={`flex items-center gap-2 px-2 py-1 rounded ${tag.color} text-sm transition hover:shadow-sm`}
+                      className={`flex items-center gap-2 px-3 py-1 rounded-full ${tag.color} text-sm transition hover:shadow-sm`}
                     >
                       {Icon && <Icon className="w-3.5 h-3.5" />}
                       <span>{tag.title}</span>
@@ -192,7 +192,7 @@ export default function PublicationClient({ publications }: Props) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex items-center gap-3 pl-4 pr-6 py-1.5 text-sm rounded-md bg-gray-200 dark:bg-gray-700/50 ${link.color} hover:bg-gray-300 dark:hover:bg-gray-600 transition w-full`}
+                  className={`flex items-center gap-3 pl-4 pr-6 py-1.5 text-sm rounded-full bg-gray-200 dark:bg-gray-700/50 ${link.color} hover:bg-gray-300 dark:hover:bg-gray-600 transition w-full`}
                 >
                   <img src={link.icon} alt="Link Icon" class="w-4 h-4 shrink-0" />
                   <span className="whitespace-nowrap">View on {link.title}</span>
