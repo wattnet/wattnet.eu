@@ -159,7 +159,7 @@ const LINK_CONFIG = {
 } as const;
 
 const BTN =
-  'flex items-center gap-2 px-3 py-1.5 text-sm rounded-md w-full bg-gray-200 dark:bg-gray-700/50 text-gray-900 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition';
+  'flex items-center gap-2 px-3 py-1.5 text-sm rounded-full w-full bg-gray-200 dark:bg-gray-700/50 text-gray-900 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition';
 
 export default function SoftwareClient() {
   const [repos, setRepos] = useState<Repo[]>([]);
@@ -246,7 +246,7 @@ export default function SoftwareClient() {
                 {repo.topics.map((t) => (
                   <span
                     key={t}
-                    className="px-2 py-0.5 text-xs rounded bg-blue-100 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300"
+                    className="px-2.5 py-0.5 text-xs rounded-full bg-blue-100 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300"
                   >
                     {t}
                   </span>
