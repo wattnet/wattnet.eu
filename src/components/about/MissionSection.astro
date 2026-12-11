@@ -30,21 +30,21 @@ const process = [
 ];
 ---
 
-<section class="section bg-white/70 dark:bg-gray-800/50 relative overflow-hidden">
+<section class="section bg-white/70 dark:bg-secondary-800/50 relative overflow-hidden">
   <div class="container-custom slide-up">
     <div class="max-w-3xl mx-auto sm:text-center mb-12">
       <span class="eyebrow">What It Achieves</span>
-      <h2 class="mb-6 bg-gradient-to-r from-gray-900 via-primary-700 to-primary-500 dark:from-white dark:via-primary-200 dark:to-primary-400 bg-clip-text text-transparent">
+      <h2 class="mb-6 bg-gradient-to-r from-secondary-900 via-primary-700 to-primary-500 dark:from-white dark:via-primary-200 dark:to-primary-400 bg-clip-text text-transparent">
         Making Electricity's Footprint Visible
       </h2>
-      <p class="text-gray-600 dark:text-gray-300">
+      <p class="text-secondary-600 dark:text-secondary-300">
         Wattnet turns raw grid data into a clear, comparable footprint figure for every zone in
         Europe, real-time, historical, and forecasted, so researchers, policymakers, and anyone
         curious can see exactly what's behind the electricity they use.
       </p>
     </div>
 
-    <p class="sm:text-center text-lg font-medium text-gray-500 dark:text-gray-400 mb-6">
+    <p class="sm:text-center text-lg font-medium text-secondary-500 dark:text-secondary-400 mb-6">
       Follow a single unit of electricity, from where it's made to where it's used:
     </p>
 
@@ -52,10 +52,10 @@ const process = [
       class="max-w-5xl mx-auto"
       x-data={`{ active: 0, timer: null, init() { this.timer = setInterval(() => (this.active = (this.active + 1) % ${process.length}), 1800) }, destroy() { clearInterval(this.timer) } }`}
     >
-      <div class="grid sm:grid-cols-3 divide-x divide-y sm:divide-y-0 divide-secondary-200/60 dark:divide-secondary-800/60 border-y border-secondary-200/60 dark:border-secondary-800/60 bg-gray-100 dark:bg-gray-900/40">
+      <div class="grid sm:grid-cols-3 divide-x divide-y sm:divide-y-0 divide-secondary-200/60 dark:divide-secondary-800/60 border-y border-secondary-200/60 dark:border-secondary-800/60 bg-secondary-100 dark:bg-secondary-900/40">
         {process.map((stage, index) => (
           <div class="relative p-6 sm:p-8 text-center">
-            <span class="absolute top-6 right-6 sm:top-8 sm:right-8 text-xs font-mono font-medium text-gray-600 dark:text-gray-400 select-none">
+            <span class="absolute top-6 right-6 sm:top-8 sm:right-8 text-xs font-mono font-medium text-secondary-600 dark:text-secondary-400 select-none">
               {stage.step}
             </span>
             <div
@@ -76,14 +76,16 @@ const process = [
                 />
               </svg>
             </div>
-            <h3 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">{stage.title}</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-300">{stage.description}</p>
+            <h3 class="text-lg font-semibold mb-2 text-secondary-900 dark:text-white">
+              {stage.title}
+            </h3>
+            <p class="text-sm text-secondary-600 dark:text-secondary-300">{stage.description}</p>
           </div>
         ))}
       </div>
     </div>
 
-    <p class="sm:text-center text-sm text-gray-500 dark:text-gray-400 mt-8">
+    <p class="sm:text-center text-sm text-secondary-500 dark:text-secondary-400 mt-8">
       Developed by IFCA (CSIC &middot; University of Cantabria) within the GreenDIGIT project,
       funded by the EU's Horizon Europe programme and the Swiss SERI.
     </p>

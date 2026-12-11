@@ -3,7 +3,7 @@
 
 <section
   id="python-client"
-  class="section bg-gray-100/10 dark:bg-gray-900/10 relative overflow-hidden"
+  class="section bg-secondary-100/10 dark:bg-secondary-900/10 relative overflow-hidden"
 >
   <div class="container-custom slide-up">
     <div class="grid lg:[grid-template-columns:40fr_60fr] gap-12 lg:gap-16 items-center">
@@ -15,16 +15,16 @@
         @mouseleave="paused = false"
         @focusin="paused = true"
         @focusout="paused = false"
-        class="rounded-xl overflow-hidden shadow-2xl border border-gray-200/60 dark:border-white/10 flex flex-col order-2 bg-gray-100/80 dark:bg-gray-800/40 backdrop-blur-md font-mono text-[13px]"
+        class="rounded-xl overflow-hidden shadow-2xl border border-secondary-200/60 dark:border-white/10 flex flex-col order-2 bg-secondary-100/80 dark:bg-secondary-800/40 backdrop-blur-md font-mono text-[13px]"
       >
         <!-- Title bar -->
-        <div class="flex items-center gap-3 px-4 py-2.5 bg-white/70 dark:bg-gray-900/60 backdrop-blur-md border-b border-gray-200/60 dark:border-white/10 shrink-0">
+        <div class="flex items-center gap-3 px-4 py-2.5 bg-white/70 dark:bg-secondary-900/60 backdrop-blur-md border-b border-secondary-200/60 dark:border-white/10 shrink-0">
           <div class="flex gap-1.5 shrink-0">
             <span class="w-3 h-3 rounded-full bg-red-400"></span>
             <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
             <span class="w-3 h-3 rounded-full bg-green-400"></span>
           </div>
-          <span class="flex-1 text-center text-xs text-gray-600 dark:text-gray-400 truncate">
+          <span class="flex-1 text-center text-xs text-secondary-600 dark:text-secondary-400 truncate">
             <span x-text="file">quickstart.py</span> - wattnet-client-demo
           </span>
           <span class="w-12 shrink-0"></span>
@@ -32,11 +32,11 @@
         <div class="flex">
           <!-- Activity bar -->
           <div
-            class="hidden sm:flex flex-col items-center gap-4 py-3 px-2.5 bg-white/40 dark:bg-gray-900/40 text-gray-500 dark:text-gray-400 shrink-0"
+            class="hidden sm:flex flex-col items-center gap-4 py-3 px-2.5 bg-white/40 dark:bg-secondary-900/40 text-secondary-500 dark:text-secondary-400 shrink-0"
             aria-hidden="true"
           >
             <svg
-              class="w-5 h-5 text-gray-800 dark:text-white"
+              class="w-5 h-5 text-secondary-800 dark:text-white"
               fill="none"
               stroke="currentColor"
               stroke-width="1.6"
@@ -141,7 +141,7 @@
           <div class="flex-1 min-w-0 flex flex-col">
             <!-- Tabs -->
             <div
-              class="flex bg-white/40 dark:bg-gray-900/40 text-xs shrink-0 overflow-x-auto"
+              class="flex bg-white/40 dark:bg-secondary-900/40 text-xs shrink-0 overflow-x-auto"
               role="tablist"
               aria-label="Python client examples"
             >
@@ -151,7 +151,7 @@
                 @click="tab = 'quickstart'; file = 'quickstart.py'; auto = false"
                 :aria-selected="tab === 'quickstart'"
                 class="flex items-center gap-2 px-4 py-2 whitespace-nowrap border-t-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
-                :class="tab === 'quickstart' ? 'bg-gray-100/60 dark:bg-white/5 text-gray-800 dark:text-gray-200 border-primary-500' : 'text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 border-transparent'"
+                :class="tab === 'quickstart' ? 'bg-secondary-100/60 dark:bg-white/5 text-secondary-800 dark:text-secondary-200 border-primary-500' : 'text-secondary-500 hover:text-secondary-800 dark:hover:text-secondary-200 border-transparent'"
               >
                 <span class="text-yellow-600 dark:text-yellow-400">py</span> quickstart.py
               </button>
@@ -161,7 +161,7 @@
                 @click="tab = 'score'; file = 'by_location.py'; auto = false"
                 :aria-selected="tab === 'score'"
                 class="flex items-center gap-2 px-4 py-2 whitespace-nowrap border-t-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
-                :class="tab === 'score' ? 'bg-gray-100/60 dark:bg-white/5 text-gray-800 dark:text-gray-200 border-primary-500' : 'text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 border-transparent'"
+                :class="tab === 'score' ? 'bg-secondary-100/60 dark:bg-white/5 text-secondary-800 dark:text-secondary-200 border-primary-500' : 'text-secondary-500 hover:text-secondary-800 dark:hover:text-secondary-200 border-transparent'"
               >
                 <span class="text-yellow-600 dark:text-yellow-400">py</span> by_location.py
               </button>
@@ -171,7 +171,7 @@
                 @click="tab = 'async'; file = 'async_example.py'; auto = false"
                 :aria-selected="tab === 'async'"
                 class="flex items-center gap-2 px-4 py-2 whitespace-nowrap border-t-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
-                :class="tab === 'async' ? 'bg-gray-100/60 dark:bg-white/5 text-gray-800 dark:text-gray-200 border-primary-500' : 'text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 border-transparent'"
+                :class="tab === 'async' ? 'bg-secondary-100/60 dark:bg-white/5 text-secondary-800 dark:text-secondary-200 border-primary-500' : 'text-secondary-500 hover:text-secondary-800 dark:hover:text-secondary-200 border-transparent'"
               >
                 <span class="text-yellow-600 dark:text-yellow-400">py</span> async_example.py
               </button>
@@ -186,7 +186,7 @@
                 <!-- Editor -->
                 <div class="flex overflow-x-auto py-4 leading-6 h-[344px]">
                   <div
-                    class="select-none text-right text-gray-500 dark:text-gray-500 pl-4 pr-4 shrink-0"
+                    class="select-none text-right text-secondary-500 dark:text-secondary-500 pl-4 pr-4 shrink-0"
                     aria-hidden="true"
                   >
                     1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9<br />
@@ -198,7 +198,7 @@
                     <br />
                     13
                   </div>
-                  <pre class="text-gray-800 dark:text-[#d4d4d4] pr-4"><span class="text-purple-600 dark:text-[#c586c0]">from</span> wattnet.client <span class="text-purple-600 dark:text-[#c586c0]">import</span> <span class="text-teal-700 dark:text-[#4ec9b0]">WattnetClient</span>
+                  <pre class="text-secondary-800 dark:text-[#d4d4d4] pr-4"><span class="text-purple-600 dark:text-[#c586c0]">from</span> wattnet.client <span class="text-purple-600 dark:text-[#c586c0]">import</span> <span class="text-teal-700 dark:text-[#4ec9b0]">WattnetClient</span>
 
 client = <span class="text-teal-700 dark:text-[#4ec9b0]">WattnetClient</span>(
 client_id=<span class="text-orange-700 dark:text-[#ce9178]">&quot;&lt;your-client-id&gt;&quot;</span>,
@@ -213,16 +213,16 @@ solar = client.<span class="text-yellow-700 dark:text-[#dcdcaa]">get_generation<
 <span class="text-yellow-700 dark:text-[#dcdcaa]">print</span>(df.<span class="text-yellow-700 dark:text-[#dcdcaa]">tail</span>(<span class="text-green-800 dark:text-[#b5cea8]">3</span>))</pre>
                 </div>
                 <!-- Terminal panel -->
-                <div class="border-t border-gray-200/60 dark:border-white/10 bg-white/40 dark:bg-gray-900/40">
-                  <div class="flex gap-5 px-4 pt-2 text-[11px] uppercase tracking-wide text-gray-500 dark:text-gray-500">
+                <div class="border-t border-secondary-200/60 dark:border-white/10 bg-white/40 dark:bg-secondary-900/40">
+                  <div class="flex gap-5 px-4 pt-2 text-[11px] uppercase tracking-wide text-secondary-500 dark:text-secondary-500">
                     <span>Problems</span>
                     <span>Output</span>
-                    <span class="text-gray-800 dark:text-gray-200 border-b border-primary-500 pb-1">
+                    <span class="text-secondary-800 dark:text-secondary-200 border-b border-primary-500 pb-1">
                       Terminal
                     </span>
                   </div>
                   <div class="px-4 py-3.5 overflow-x-auto">
-                    <pre class="text-gray-700 dark:text-[#cccccc] leading-[22px] min-h-[110px]"><span class="text-accent-800 dark:text-accent-400">$</span> python quickstart.py
+                    <pre class="text-secondary-700 dark:text-[#cccccc] leading-[22px] min-h-[110px]"><span class="text-accent-800 dark:text-accent-400">$</span> python quickstart.py
   zone footprint_type       scope     unit   value           timestamp
   ES   carbon         life-cycle  gCO2/kWh  91.96  2025-09-01 01:00:00+00:00
   ES   carbon         life-cycle  gCO2/kWh  90.41  2025-09-01 01:15:00+00:00
@@ -239,7 +239,7 @@ solar = client.<span class="text-yellow-700 dark:text-[#dcdcaa]">get_generation<
                 <!-- Editor -->
                 <div class="flex overflow-x-auto py-4 leading-6 h-[344px]">
                   <div
-                    class="select-none text-right text-gray-500 dark:text-gray-500 pl-4 pr-4 shrink-0"
+                    class="select-none text-right text-secondary-500 dark:text-secondary-500 pl-4 pr-4 shrink-0"
                     aria-hidden="true"
                   >
                     1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9<br />
@@ -251,7 +251,7 @@ solar = client.<span class="text-yellow-700 dark:text-[#dcdcaa]">get_generation<
                     <br />
                     13
                   </div>
-                  <pre class="text-gray-800 dark:text-[#d4d4d4] pr-4"><span class="text-purple-600 dark:text-[#c586c0]">from</span> wattnet.client <span class="text-purple-600 dark:text-[#c586c0]">import</span> <span class="text-teal-700 dark:text-[#4ec9b0]">WattnetClient</span>
+                  <pre class="text-secondary-800 dark:text-[#d4d4d4] pr-4"><span class="text-purple-600 dark:text-[#c586c0]">from</span> wattnet.client <span class="text-purple-600 dark:text-[#c586c0]">import</span> <span class="text-teal-700 dark:text-[#4ec9b0]">WattnetClient</span>
 
 client = <span class="text-teal-700 dark:text-[#4ec9b0]">WattnetClient</span>(token=<span class="text-orange-700 dark:text-[#ce9178]">&quot;&lt;your-token&gt;&quot;</span>)
 
@@ -266,16 +266,16 @@ aggregate=<span class="text-purple-600 dark:text-[#c586c0]">True</span>,
 <span class="text-yellow-700 dark:text-[#dcdcaa]">print</span>(df)</pre>
                 </div>
                 <!-- Terminal panel -->
-                <div class="border-t border-gray-200/60 dark:border-white/10 bg-white/40 dark:bg-gray-900/40">
-                  <div class="flex gap-5 px-4 pt-2 text-[11px] uppercase tracking-wide text-gray-500 dark:text-gray-500">
+                <div class="border-t border-secondary-200/60 dark:border-white/10 bg-white/40 dark:bg-secondary-900/40">
+                  <div class="flex gap-5 px-4 pt-2 text-[11px] uppercase tracking-wide text-secondary-500 dark:text-secondary-500">
                     <span>Problems</span>
                     <span>Output</span>
-                    <span class="text-gray-800 dark:text-gray-200 border-b border-primary-500 pb-1">
+                    <span class="text-secondary-800 dark:text-secondary-200 border-b border-primary-500 pb-1">
                       Terminal
                     </span>
                   </div>
                   <div class="px-4 py-3.5 overflow-x-auto">
-                    <pre class="text-gray-700 dark:text-[#cccccc] leading-[22px] min-h-[110px]"><span class="text-accent-800 dark:text-accent-400">$</span> python by_location.py
+                    <pre class="text-secondary-700 dark:text-[#cccccc] leading-[22px] min-h-[110px]"><span class="text-accent-800 dark:text-accent-400">$</span> python by_location.py
 footprint_type       scope zone      unit   value  valid
 carbon        life-cycle   ES  gCO2/kWh  91.963   True</pre>
                   </div>
@@ -290,7 +290,7 @@ carbon        life-cycle   ES  gCO2/kWh  91.963   True</pre>
                 <!-- Editor -->
                 <div class="flex overflow-x-auto py-4 leading-6 h-[344px]">
                   <div
-                    class="select-none text-right text-gray-500 dark:text-gray-500 pl-4 pr-4 shrink-0"
+                    class="select-none text-right text-secondary-500 dark:text-secondary-500 pl-4 pr-4 shrink-0"
                     aria-hidden="true"
                   >
                     1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9<br />
@@ -302,7 +302,7 @@ carbon        life-cycle   ES  gCO2/kWh  91.963   True</pre>
                     <br />
                     13
                   </div>
-                  <pre class="text-gray-800 dark:text-[#d4d4d4] pr-4"><span class="text-purple-600 dark:text-[#c586c0]">import</span> asyncio
+                  <pre class="text-secondary-800 dark:text-[#d4d4d4] pr-4"><span class="text-purple-600 dark:text-[#c586c0]">import</span> asyncio
 
 <span class="text-purple-600 dark:text-[#c586c0]">from</span> wattnet.client <span class="text-purple-600 dark:text-[#c586c0]">import</span> <span class="text-teal-700 dark:text-[#4ec9b0]">AsyncWattnetRawClient</span>
 
@@ -317,16 +317,16 @@ carbon        life-cycle   ES  gCO2/kWh  91.963   True</pre>
 asyncio.<span class="text-yellow-700 dark:text-[#dcdcaa]">run</span>(<span class="text-yellow-700 dark:text-[#dcdcaa]">main</span>())</pre>
                 </div>
                 <!-- Terminal panel -->
-                <div class="border-t border-gray-200/60 dark:border-white/10 bg-white/40 dark:bg-gray-900/40">
-                  <div class="flex gap-5 px-4 pt-2 text-[11px] uppercase tracking-wide text-gray-500 dark:text-gray-500">
+                <div class="border-t border-secondary-200/60 dark:border-white/10 bg-white/40 dark:bg-secondary-900/40">
+                  <div class="flex gap-5 px-4 pt-2 text-[11px] uppercase tracking-wide text-secondary-500 dark:text-secondary-500">
                     <span>Problems</span>
                     <span>Output</span>
-                    <span class="text-gray-800 dark:text-gray-200 border-b border-primary-500 pb-1">
+                    <span class="text-secondary-800 dark:text-secondary-200 border-b border-primary-500 pb-1">
                       Terminal
                     </span>
                   </div>
                   <div class="px-4 py-3.5 overflow-x-auto">
-                    <pre class="text-gray-700 dark:text-[#cccccc] leading-[22px] min-h-[110px]"><span class="text-accent-800 dark:text-accent-400">$</span> python async_example.py
+                    <pre class="text-secondary-700 dark:text-[#cccccc] leading-[22px] min-h-[110px]"><span class="text-accent-800 dark:text-accent-400">$</span> python async_example.py
   &#123;&#x27;footprint_type&#x27;: &#x27;carbon&#x27;, &#x27;scope&#x27;: &#x27;life-cycle&#x27;, &#x27;zone&#x27;: &#x27;ES&#x27;,
    &#x27;unit&#x27;: &#x27;gCO2/kWh&#x27;, &#x27;value&#x27;: 91.963, &#x27;valid&#x27;: True&#125;
   &#123;&#x27;footprint_type&#x27;: &#x27;water&#x27;, &#x27;scope&#x27;: &#x27;life-cycle&#x27;, &#x27;zone&#x27;: &#x27;ES&#x27;,
@@ -346,10 +346,10 @@ asyncio.<span class="text-yellow-700 dark:text-[#dcdcaa]">run</span>(<span class
 
       <div class="px-4 sm:px-0 order-1">
         <span class="eyebrow">Python Client</span>
-        <h2 class="mb-6 bg-gradient-to-r from-gray-900 via-primary-700 to-primary-500 dark:from-white dark:via-primary-200 dark:to-primary-400 bg-clip-text text-transparent">
+        <h2 class="mb-6 bg-gradient-to-r from-secondary-900 via-primary-700 to-primary-500 dark:from-white dark:via-primary-200 dark:to-primary-400 bg-clip-text text-transparent">
           Official Python Client
         </h2>
-        <p class="text-gray-600 dark:text-gray-300 mb-6 xl:text-justify">
+        <p class="text-secondary-600 dark:text-secondary-300 mb-6 xl:text-justify">
           <code>wattnet-client</code> maps every endpoint of the <strong>Wattnet</strong> API to a
           method and returns tidy <strong>pandas</strong> DataFrames, so you can go from question to
           analysis in a notebook without writing HTTP calls or flattening JSON.
@@ -369,7 +369,7 @@ asyncio.<span class="text-yellow-700 dark:text-[#dcdcaa]">run</span>(<span class
                 d="M5 13l4 4L19 7"
               ></path>
             </svg>
-            <p class="text-gray-600 dark:text-gray-300">
+            <p class="text-secondary-600 dark:text-secondary-300">
               One method per endpoint, DataFrames by default or raw JSON when you need it
             </p>
           </div>
@@ -387,7 +387,9 @@ asyncio.<span class="text-yellow-700 dark:text-[#dcdcaa]">run</span>(<span class
                 d="M5 13l4 4L19 7"
               ></path>
             </svg>
-            <p class="text-gray-600 dark:text-gray-300">Synchronous and asyncio clients</p>
+            <p class="text-secondary-600 dark:text-secondary-300">
+              Synchronous and asyncio clients
+            </p>
           </div>
           <div class="flex items-start">
             <svg
@@ -403,7 +405,7 @@ asyncio.<span class="text-yellow-700 dark:text-[#dcdcaa]">run</span>(<span class
                 d="M5 13l4 4L19 7"
               ></path>
             </svg>
-            <p class="text-gray-600 dark:text-gray-300">
+            <p class="text-secondary-600 dark:text-secondary-300">
               Automatic token fetching and renewal with your credentials
             </p>
           </div>

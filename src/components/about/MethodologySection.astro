@@ -37,27 +37,27 @@ const howWeCalculate = [
 ];
 ---
 
-<section class="section bg-white/70 dark:bg-gray-800/50 relative overflow-hidden">
+<section class="section bg-white/70 dark:bg-secondary-800/50 relative overflow-hidden">
   <div class="container-custom slide-up max-w-5xl mx-auto">
     <div class="max-w-3xl mx-auto sm:text-center mb-10">
       <span class="eyebrow">Under the Hood</span>
-      <h2 class="mb-6 bg-gradient-to-r from-gray-900 via-primary-700 to-primary-500 dark:from-white dark:via-primary-200 dark:to-primary-400 bg-clip-text text-transparent">
+      <h2 class="mb-6 bg-gradient-to-r from-secondary-900 via-primary-700 to-primary-500 dark:from-white dark:via-primary-200 dark:to-primary-400 bg-clip-text text-transparent">
         What the Figures Actually Represent
       </h2>
-      <p class="text-gray-600 dark:text-gray-300">
+      <p class="text-secondary-600 dark:text-secondary-300">
         Not every footprint number is calculated the same way. Two zones with identical generation
         mixes can end up with different figures once trade, sourcing, and life-cycle scope are taken
         into account.
       </p>
     </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-secondary-200/60 dark:divide-secondary-800/60 border-y border-secondary-200/60 dark:border-secondary-800/60 bg-gray-100 dark:bg-gray-900/40 mb-16">
+    <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-secondary-200/60 dark:divide-secondary-800/60 border-y border-secondary-200/60 dark:border-secondary-800/60 bg-secondary-100 dark:bg-secondary-900/40 mb-16">
       {stats.map((stat) => (
         <div class="py-6 sm:py-8 text-center">
           <p class="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-primary-600 to-accent-500 dark:from-primary-400 dark:to-accent-400 bg-clip-text text-transparent mb-1">
             {stat.value}
           </p>
-          <p class="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
+          <p class="text-xs sm:text-sm font-medium text-secondary-500 dark:text-secondary-400 uppercase tracking-wide">
             {stat.label.split(' ').map((word, i) => (
               <>
                 {i > 0 && <br />}
@@ -90,7 +90,7 @@ const howWeCalculate = [
                   d={item.icon}
                 />
               </svg>
-              <span class="text-base text-gray-700 dark:text-gray-200">{item.text}</span>
+              <span class="text-base text-secondary-700 dark:text-secondary-200">{item.text}</span>
             </li>
           ))}
         </ul>
@@ -116,7 +116,7 @@ const howWeCalculate = [
                   d={item.icon}
                 />
               </svg>
-              <span class="text-base text-gray-700 dark:text-gray-200">{item.text}</span>
+              <span class="text-base text-secondary-700 dark:text-secondary-200">{item.text}</span>
             </li>
           ))}
         </ul>
@@ -126,7 +126,7 @@ const howWeCalculate = [
     <div class="text-center">
       <a
         href="/resources"
-        class="inline-flex items-center font-semibold text-primary-600 dark:text-primary-400 hover:underline underline-offset-2"
+        class="inline-flex items-center font-semibold text-primary-600 dark:text-primary-300 hover:underline underline-offset-2"
       >
         Read the full methodology paper
         <svg
