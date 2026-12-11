@@ -72,7 +72,7 @@ function WorkflowBadge({
         ? { icon: <ShieldX size={15} />, cls: 'text-red-600 dark:text-red-400', label: 'failing' }
         : {
             icon: <Shield size={15} />,
-            cls: 'text-gray-400 dark:text-gray-500',
+            cls: 'text-secondary-400 dark:text-secondary-500',
             label: status ?? 'unknown',
           };
 
@@ -159,7 +159,7 @@ const LINK_CONFIG = {
 } as const;
 
 const BTN =
-  'flex items-center gap-2 px-3 py-1.5 text-sm rounded-full w-full bg-gray-200 dark:bg-gray-700/50 text-gray-900 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition';
+  'flex items-center gap-2 px-3 py-1.5 text-sm rounded-full w-full bg-secondary-200 dark:bg-secondary-700/50 text-secondary-900 dark:text-secondary-200 hover:bg-secondary-300 dark:hover:bg-secondary-600 transition';
 
 export default function SoftwareClient() {
   const [repos, setRepos] = useState<Repo[]>([]);
@@ -185,7 +185,7 @@ export default function SoftwareClient() {
 
   if (loading) {
     return (
-      <p className="text-center text-gray-500 dark:text-gray-400 text-sm">
+      <p className="text-center text-secondary-500 dark:text-secondary-400 text-sm">
         Loading repositories...
       </p>
     );
@@ -193,7 +193,9 @@ export default function SoftwareClient() {
 
   if (!repos.length) {
     return (
-      <p className="text-center text-gray-500 dark:text-gray-400 text-sm">No repositories found.</p>
+      <p className="text-center text-secondary-500 dark:text-secondary-400 text-sm">
+        No repositories found.
+      </p>
     );
   }
 
@@ -202,13 +204,13 @@ export default function SoftwareClient() {
       {repos.map((repo) => (
         <div
           key={repo.id}
-          className="flex flex-col md:flex-row bg-white/60 dark:bg-gray-900/40 backdrop-blur-md border border-gray-300 dark:border-gray-700/70 rounded-xl overflow-hidden transition-all duration-200 hover:shadow-lg hover:border-gray-400 dark:hover:border-gray-600"
+          className="flex flex-col md:flex-row bg-white/60 dark:bg-secondary-900/40 backdrop-blur-md border border-secondary-300 dark:border-secondary-700/70 rounded-xl overflow-hidden transition-all duration-200 hover:shadow-lg hover:border-secondary-400 dark:hover:border-secondary-600"
         >
           {/* Content */}
           <div className="flex-1 flex flex-col justify-between px-5 pt-5 pb-5">
             {/* Header */}
             <div className="flex items-center gap-3 mb-3">
-              <div className="rounded-md border bg-gray-100 dark:bg-gray-800/30 border-gray-300 dark:border-gray-700/70 flex items-center justify-center">
+              <div className="rounded-md border bg-secondary-100 dark:bg-secondary-800/30 border-secondary-300 dark:border-secondary-700/70 flex items-center justify-center">
                 <img
                   src={repo.owner.avatar_url}
                   alt={repo.name}
@@ -235,7 +237,7 @@ export default function SoftwareClient() {
 
             {/* Description */}
             {repo.description && (
-              <p className="text-gray-800 dark:text-gray-300 text-sm leading-snug mb-3 break-words">
+              <p className="text-secondary-800 dark:text-secondary-300 text-sm leading-snug mb-3 break-words">
                 {repo.description}
               </p>
             )}
@@ -255,7 +257,7 @@ export default function SoftwareClient() {
             )}
 
             {/* Meta */}
-            <div className="flex flex-wrap items-center text-gray-700 dark:text-gray-400 text-sm gap-1">
+            <div className="flex flex-wrap items-center text-secondary-700 dark:text-secondary-400 text-sm gap-1">
               {[
                 <span key="lang" className="flex items-center gap-1">
                   <Code size={16} className="text-green-600 dark:text-green-400" />
@@ -338,7 +340,7 @@ export default function SoftwareClient() {
           </div>
 
           {/* Sidebar links */}
-          <div className="w-full md:w-52 flex flex-col gap-3 border-t md:border-t-0 md:border-l border-gray-300 dark:border-gray-700/70 bg-gray-100/60 dark:bg-gray-800/20 backdrop-blur-sm p-4 md:p-3 md:rounded-tr-xl md:rounded-br-xl">
+          <div className="w-full md:w-52 flex flex-col gap-3 border-t md:border-t-0 md:border-l border-secondary-300 dark:border-secondary-700/70 bg-secondary-100/60 dark:bg-secondary-800/20 backdrop-blur-sm p-4 md:p-3 md:rounded-tr-xl md:rounded-br-xl">
             <a href={repo.html_url} target="_blank" rel="noopener noreferrer" className={BTN}>
               <GitHubIcon />
               View on GitHub

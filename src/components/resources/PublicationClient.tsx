@@ -66,7 +66,7 @@ export default function PublicationClient({ publications }: Props) {
         return (
           <div
             key={pub.title}
-            className="flex flex-col md:flex-row bg-white/60 dark:bg-gray-900/40 backdrop-blur-md border border-gray-300 dark:border-gray-700/70 rounded-xl overflow-hidden transition-all duration-200 hover:shadow-lg hover:border-gray-400 dark:hover:border-gray-600"
+            className="flex flex-col md:flex-row bg-white/60 dark:bg-secondary-900/40 backdrop-blur-md border border-secondary-300 dark:border-secondary-700/70 rounded-xl overflow-hidden transition-all duration-200 hover:shadow-lg hover:border-secondary-400 dark:hover:border-secondary-600"
           >
             {/* Left */}
             <div className="flex-1 px-5 py-5">
@@ -86,7 +86,7 @@ export default function PublicationClient({ publications }: Props) {
               </h3>
 
               {/* Authors */}
-              <div className="flex flex-wrap gap-2 mb-2 text-sm text-gray-700 dark:text-gray-300">
+              <div className="flex flex-wrap gap-2 mb-2 text-sm text-secondary-700 dark:text-secondary-300">
                 {pub.authors.map((a, i) => (
                   <div key={a.orcid} className="flex items-center gap-1.5">
                     <a
@@ -109,7 +109,7 @@ export default function PublicationClient({ publications }: Props) {
                   ref={(el) => {
                     paragraphRefs.current[idx] = el;
                   }}
-                  className={`text-gray-800 dark:text-gray-300 text-sm leading-snug mb-2 break-words sm:text-justify ${
+                  className={`text-secondary-800 dark:text-secondary-300 text-sm leading-snug mb-2 break-words sm:text-justify ${
                     !isExpanded ? 'line-clamp-4' : ''
                   }`}
                 >
@@ -122,18 +122,18 @@ export default function PublicationClient({ publications }: Props) {
                     className="flex items-center gap-3 cursor-pointer select-none group"
                     onClick={() => setExpandedIndex(isExpanded ? null : idx)}
                   >
-                    <div className="flex-1 h-px bg-gray-300 dark:bg-gray-700" />
+                    <div className="flex-1 h-px bg-secondary-300 dark:bg-secondary-700" />
                     <span className="flex items-center gap-1 text-xs">
                       {isExpanded ? 'Read less' : 'Read more'}
                       <IconChevron className="w-4 h-4" />
                     </span>
-                    <div className="flex-1 h-px bg-gray-300 dark:bg-gray-700" />
+                    <div className="flex-1 h-px bg-secondary-300 dark:bg-secondary-700" />
                   </div>
                 )}
               </div>
 
               {/* Meta */}
-              <div className="flex flex-wrap gap-2 mt-3 text-sm text-gray-600 dark:text-gray-400">
+              <div className="flex flex-wrap gap-2 mt-3 text-sm text-secondary-600 dark:text-secondary-400">
                 <span>
                   <strong>Date:</strong> {pub.year}
                 </span>{' '}
@@ -185,14 +185,14 @@ export default function PublicationClient({ publications }: Props) {
             </div>
 
             {/* Right */}
-            <div className="w-full md:w-[232px] flex flex-col gap-3 border-t md:border-t-0 md:border-l border-gray-300 dark:border-gray-700/70 bg-gray-100/60 dark:bg-gray-800/20 backdrop-blur-sm p-4 md:p-3 md:rounded-tr-xl md:rounded-br-xl">
+            <div className="w-full md:w-[232px] flex flex-col gap-3 border-t md:border-t-0 md:border-l border-secondary-300 dark:border-secondary-700/70 bg-secondary-100/60 dark:bg-secondary-800/20 backdrop-blur-sm p-4 md:p-3 md:rounded-tr-xl md:rounded-br-xl">
               {pub.links.map((link) => (
                 <a
                   key={link.url}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex items-center gap-3 pl-4 pr-6 py-1.5 text-sm rounded-full bg-gray-200 dark:bg-gray-700/50 ${link.color} hover:bg-gray-300 dark:hover:bg-gray-600 transition w-full`}
+                  className={`flex items-center gap-3 pl-4 pr-6 py-1.5 text-sm rounded-full bg-secondary-200 dark:bg-secondary-700/50 ${link.color} hover:bg-secondary-300 dark:hover:bg-secondary-600 transition w-full`}
                 >
                   <img src={link.icon} alt="Link Icon" class="w-4 h-4 shrink-0" />
                   <span className="whitespace-nowrap">View on {link.title}</span>

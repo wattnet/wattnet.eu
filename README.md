@@ -25,6 +25,8 @@
 
 Official product website for **[Wattnet](https://wattnet.eu)**, a service for tracking the environmental footprint of electricity across Europe. The site provides an overview of features, interactive demos, open resources (datasets, publications, software), and contact information.
 
+![Home page](docs/screenshots/home.png)
+
 ## Tech Stack
 
 - [Astro](https://astro.build/) — web framework
