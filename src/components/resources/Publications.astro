@@ -50,6 +50,39 @@ const publications = [
     ],
   },
   {
+    title:
+      'Investigating the Impact of CI-Source Sensitivity in Carbon-Aware Resource Management Systems',
+    description:
+      "The sustainable growth of data centres increasingly depends on Resource-Management Systems (RMSs) that aim to reduce carbon emissions of computing workloads without degrading performance. This need is intensified by the rise of Artificial Intelligence (AI) workloads, which demand exponentially growing amounts of compute and energy across geographically distributed infrastructure. Recent carbon-aware RMSs exploit temporal and spatial variation in grid Carbon Intensity (CI) to shift workloads towards lower-carbon periods or locations. In practice, CI estimates and forecasts can be inaccurate and uncertain, and CI providers' methods differ substantially. Such discrepancies may have a significant impact on RMS placement decision-making, raising concerns about the fragility of existing solutions. Thus, in this work, we ask how discrepancies between plausible CI estimates propagate into resource-management decisions and operational outcomes. To answer this question, we harmonise and characterise CI traces from Wattnet and ElectricityMaps across five Central European zones. We then propose our evaluation framework: External CI Signal Characterisation And Perturbation Evaluation (ESCAPE), which assesses provider switching and controlled CI perturbations in a reproduced placement setting. We implement our framework using CarbonEdge as a use case, and measure changes in placement decisions and operational outcomes, such as carbon proxy, energy use, and latency. Our results show that switching CI-source changes the dominant placement site in 43.50% cases, and alters reported operational outcomes. These changes occur despite high rank correlation and structured disagreement between CI-sources. This observed sensitivity to CI-source choice motivates robustness-aware carbon-aware placement, in which CI uncertainty should be explicitly accounted for in resource-allocation decisions.",
+    year: 2026,
+    type: 'Preprint',
+    publisher: 'arXiv',
+    doi: '10.48550/arXiv.2611.20830',
+    authors: [
+      { name: 'Ferreira, Gonçalo', orcid: 'https://orcid.org/0000-0002-2819-1879' },
+      { name: 'Iglesias Blanco, Jaime', orcid: 'https://orcid.org/0009-0007-7761-5600' },
+      { name: 'Castrillo Melguizo, Maria', orcid: 'https://orcid.org/0000-0001-7033-6907' },
+      { name: 'López García, Álvaro', orcid: 'https://orcid.org/0000-0002-0013-4602' },
+      { name: 'Wu, Li', orcid: 'https://orcid.org/0000-0001-7115-1517' },
+      { name: 'Ilager, Shashikant', orcid: 'https://orcid.org/0000-0003-1178-6582' },
+    ],
+    links: [
+      {
+        title: 'arXiv',
+        url: 'https://arxiv.org/abs/2611.20830',
+        color: 'text-red-600 dark:text-red-400',
+        icon: arxivLogo.src,
+      },
+    ],
+    tags: [
+      {
+        title: 'Open Access',
+        icon: 'LockOpen',
+        color: 'text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-800/30',
+      },
+    ],
+  },
+  {
     title: 'GreenDirector: carbon- and water-aware workload placement for sustainable computing',
     description:
       "The rapid growth of data center electricity demand, accelerated by AI, makes carbon-only accounting an incomplete measure of computing's environmental impact: low-carbon electricity mixes are often water-intensive, and the resulting harm depends on local, seasonal scarcity rather than on the volume of water consumed. We propose the Environmental Score (ES), a unified, dimensionless index in [0, 100] that jointly captures the carbon footprint and the spatial-temporal, scarcity-weighted water impact of the electricity a workload consumes. It combines real-time, cross-border electricity flow tracing with monthly AWARE2.0 water-scarcity characterization factors, weighting global greenhouse-gas emissions together with the local, seasonal severity of water stress. Building on it, we define the Green Score (GS), a scheduling metric proportional to the useful computational work delivered per unit of real environmental impact, which also accounts for data center power and hardware efficiency. We add both metrics as a green-affinity feature to the GreenDirector schedulers of two production federated infrastructures, the AI4EOSC scientific cloud and the DIRAC workload management system. In AI4EOSC, a cluster-filling experiment over four pan-European providers shows that greener sites are filled first without degrading scheduling latency or end-user experience. In DIRAC, a trace-driven simulation of 133,631 jobs and a preliminary production deployment for the KM3NeT community reduce carbon emissions and improve carbon efficiency by about 40%, while making the carbon-water trade-off explicit when the lowest-carbon site also carries higher water stress. The results show that hydrological stress can be dynamically weighted into workload placement in live, multi-tenant systems.",
