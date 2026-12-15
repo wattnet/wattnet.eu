@@ -1,6 +1,7 @@
 ---
 import PublicationClient from './PublicationClient';
 import zenodoLogo from '../../assets/logos/external/zenodo.svg';
+import digitalCsicLogo from '../../assets/logos/external/digitalcsic.png';
 import arxivLogo from '../../assets/logos/external/arxiv.svg';
 import sciencedirectLogo from '../../assets/logos/external/sciencedirect.svg';
 
@@ -29,6 +30,12 @@ const publications = [
         icon: sciencedirectLogo.src,
       },
       {
+        title: 'DIGITAL.CSIC',
+        url: 'https://digital.csic.es/handle/10261/450688',
+        color: 'text-[#9d0d15] dark:text-[#ef5b63]',
+        icon: digitalCsicLogo.src,
+      },
+      {
         title: 'Zenodo',
         url: 'https://zenodo.org/records/20795932',
         color: 'text-blue-600 dark:text-blue-400',
@@ -37,7 +44,7 @@ const publications = [
       {
         title: 'arXiv',
         url: 'https://arxiv.org/abs/2601.11623',
-        color: 'text-red-600 dark:text-red-400',
+        color: 'text-secondary-600 dark:text-secondary-400',
         icon: arxivLogo.src,
       },
     ],
@@ -70,7 +77,7 @@ const publications = [
       {
         title: 'arXiv',
         url: 'https://arxiv.org/abs/2611.20830',
-        color: 'text-red-600 dark:text-red-400',
+        color: 'text-secondary-600 dark:text-secondary-400',
         icon: arxivLogo.src,
       },
     ],
@@ -102,7 +109,7 @@ const publications = [
       {
         title: 'arXiv',
         url: 'https://arxiv.org/abs/2609.12602',
-        color: 'text-red-600 dark:text-red-400',
+        color: 'text-secondary-600 dark:text-secondary-400',
         icon: arxivLogo.src,
       },
     ],
