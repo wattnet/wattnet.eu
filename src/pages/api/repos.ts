@@ -140,14 +140,13 @@ export const GET: APIRoute = async () => {
 
     const repos = await Promise.all(
       filtered.map(async (r: any) => {
-        const [latest_release, open_prs, pypi, coverage, workflows] =
-          await Promise.all([
-            fetchLatestRelease(r.name, ghHeaders),
-            fetchOpenPRs(r.name, ghHeaders),
-            checkPyPI(PYPI_NAMES[r.name] ?? r.name),
-            fetchCodecovCoverage(r.name),
-            fetchWorkflowStatuses(r.name, ghHeaders),
-          ]);
+        const [latest_release, open_prs, pypi, coverage, workflows] = await Promise.all([
+          fetchLatestRelease(r.name, ghHeaders),
+          fetchOpenPRs(r.name, ghHeaders),
+          checkPyPI(PYPI_NAMES[r.name] ?? r.name),
+          fetchCodecovCoverage(r.name),
+          fetchWorkflowStatuses(r.name, ghHeaders),
+        ]);
 
         const links: Record<string, string> = {};
         if (pypi) links.pypi = pypi.url;
