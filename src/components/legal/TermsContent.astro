@@ -1,9 +1,10 @@
 ---
 import { getEntry, render } from 'astro:content';
-const entry = await getEntry('legal', 'terms');
-if (!entry) throw new Error('Missing legal/terms.md content entry');
+const { id = 'terms' } = Astro.props;
+const entry = await getEntry('legal', id);
+if (!entry) throw new Error(`Missing legal/${id}.mdx content entry`);
 const { Content, headings } = await render(entry);
-const toc = headings.filter((h) => h.depth === 2);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 const formattedDate = entry.data.lastUpdated.toLocaleDateString('en-GB', {
   day: 'numeric',
@@ -14,7 +15,7 @@ const formattedDate = entry.data.lastUpdated.toLocaleDateString('en-GB', {
 
 <section class="section bg-white/70 dark:bg-secondary-800/50 relative overflow-hidden">
   <div class="container-custom slide-up">
-    <div class="grid lg:grid-cols-[280px_1fr] gap-x-16">
+    <div class="grid lg:grid-cols-[310px_1fr] gap-x-14">
       <!-- Index: label + divider + nav, spans the full height alongside the content -->
       <aside class="hidden lg:block lg:pr-8 lg:border-r lg:border-secondary-300 dark:lg:border-secondary-700">
         <p class="text-xs font-semibold uppercase tracking-widest text-secondary-500 dark:text-secondary-400 mb-3">
@@ -26,7 +27,7 @@ const formattedDate = entry.data.lastUpdated.toLocaleDateString('en-GB', {
               <li>
                 <a
                   href={`#${heading.slug}`}
-                  class="block -ml-px pl-4 py-2 border-l-2 border-transparent text-base text-secondary-500 dark:text-secondary-400 hover:border-accent-500 hover:text-secondary-900 dark:hover:text-white transition-colors"
+                  class:list={["block -ml-px border-l-2 border-transparent", heading.depth === 3 ? "pl-8 py-1 text-sm" : "pl-4 py-2 text-base", "text-secondary-500 dark:text-secondary-400 hover:border-accent-500 hover:text-secondary-900 dark:hover:text-white transition-colors"]}
                 >
                   {heading.text}
                 </a>
@@ -37,23 +38,24 @@ const formattedDate = entry.data.lastUpdated.toLocaleDateString('en-GB', {
       </aside>
 
       <!-- Content -->
-      <div>
+      <div class="min-w-0">
         <span class="eyebrow">Last updated: {formattedDate}</span>
 
         <div
-          class="prose prose-lg dark:prose-invert max-w-none mt-6
+          class="prose break-words [&_p]:text-base! dark:prose-invert max-w-none mt-6
         prose-headings:font-display prose-headings:scroll-mt-24
+        prose-h3:mt-6 prose-h3:mb-2 prose-h3:text-lg prose-h3:font-semibold
         prose-h2:mt-14 first:prose-h2:mt-0 prose-h2:mb-4 prose-h2:text-xl md:prose-h2:text-2xl
         prose-h2:font-bold prose-h2:text-secondary-900 dark:prose-h2:text-white
         prose-h2:border-l-2 prose-h2:border-accent-500 dark:prose-h2:border-accent-400 prose-h2:pl-4
-        prose-p:text-secondary-600 dark:prose-p:text-secondary-300 sm:prose-p:text-justify
+        prose-p:text-secondary-600 dark:prose-p:text-secondary-300 prose-p:text-justify prose-p:hyphens-auto
         prose-li:text-secondary-600 dark:prose-li:text-secondary-300 marker:text-accent-500 dark:marker:text-accent-400
         prose-strong:text-secondary-900 dark:prose-strong:text-white
         prose-a:text-primary-600 dark:prose-a:text-primary-300 prose-a:font-medium prose-a:no-underline prose-a:hover:underline
         prose-blockquote:not-italic prose-blockquote:font-normal
         prose-blockquote:border-l-accent-500 dark:prose-blockquote:border-l-accent-400
         prose-blockquote:bg-accent-50/60 dark:prose-blockquote:bg-accent-900/10
-        prose-blockquote:py-2 prose-blockquote:px-5 prose-blockquote:rounded-r-lg
+        prose-blockquote:py-3 prose-blockquote:px-5 prose-blockquote:rounded-r-lg prose-blockquote:my-4 [&_blockquote_p]:my-0! [&_blockquote_p]:text-justify! [&_blockquote_a]:break-all [&_blockquote_p]:leading-snug! [&_blockquote_p]:text-base!
         prose-blockquote:text-secondary-700 dark:prose-blockquote:text-secondary-300
         prose-hr:border-secondary-200 dark:prose-hr:border-secondary-800"
         >

@@ -1,6 +1,6 @@
 ---
-title: Wattnet — Terms of Service
-lastUpdated: 2026-12-14
+title: Wattnet Terms of Service
+lastUpdated: 2026-12-18
 ---
 
 import { Image } from 'astro:assets';
@@ -10,13 +10,15 @@ import SwitzerlandFlag from '../../assets/logos/external/Flag_of_Switzerland.svg
 import WattnetLogoLight from '../../assets/logos/wattnet/wattnet-logo-full-light-transparent.svg';
 import WattnetLogoDark from '../../assets/logos/wattnet/wattnet-logo-full-dark-transparent.svg';
 
-Wattnet is a free, publicly funded research service. These terms describe how you can use the dashboard ([dashboard.wattnet.eu](https://dashboard.wattnet.eu)), the RESTful API ([api.wattnet.eu](https://api.wattnet.eu)) and the MCP server ([mcp.wattnet.eu](https://mcp.wattnet.eu)), together with the official Python client, the Home Assistant integration and any other official client libraries or SDKs that access them, referred to below as "the Service", and what you can reasonably expect from it. By using the Service, you agree to the terms below.
+Wattnet is a publicly funded research service. The dashboard and the Free access level are available free of charge. Research and Evaluation access are also available free of charge, subject to eligibility and approval. Commercial use of the API and the MCP server requires an Enterprise contract or a Custom agreement.
+
+These terms describe how you can use the Wattnet dashboard ([dashboard.wattnet.eu](https://dashboard.wattnet.eu)), RESTful API ([api.wattnet.eu](https://api.wattnet.eu)) and MCP server ([mcp.wattnet.eu](https://mcp.wattnet.eu)), together with the official Python client, Home Assistant integration and other official client libraries or SDKs that access them, all called the "Service" below, and what you can expect from it. By using the Service, you agree to these terms.
 
 ## What Wattnet is
 
-Wattnet is developed by the Advanced Computing and e-Science Group at the Institute of Physics of Cantabria (IFCA), a joint center of the Spanish National Research Council (CSIC) and the University of Cantabria, as part of the [GreenDIGIT](https://greendigit-project.eu/) project, funded by the EU's Horizon Europe programme (grant agreement No. 101131207) and the Swiss State Secretariat for Education, Research and Innovation (SERI).
+Wattnet is developed by the Advanced Computing and e-Science Group at the Institute of Physics of Cantabria (IFCA), a joint centre of the Spanish National Research Council (CSIC) and the University of Cantabria, as part of the [GreenDIGIT](https://greendigit-project.eu/) project, funded by the European Union's Horizon Europe programme (grant agreement No. 101131207) and the Swiss State Secretariat for Education, Research and Innovation (SERI).
 
-It provides real-time, historical, and forecasted data on the carbon and water footprint of electricity across Europe, built from sources such as ENTSO-E, Elexon, and EPIAS, and combined through Wattnet's own flow-tracing methodology. As with any research project, Wattnet is under active development, so endpoints, data formats, and access conditions may change as it evolves and as new grid zones or data sources are added.
+It publishes real-time, historical and forecast data on the carbon and water footprint of electricity across Europe, calculated with Wattnet's own flow-tracing methodology from sources such as ENTSO-E, Elexon and EPIAS. Wattnet is a research project still in development, so endpoints, data formats, access conditions, supported bidding zones and data sources may change.
 
 <div class="not-prose flex flex-wrap justify-between items-center gap-4 my-8">
   <div class="flex items-center gap-4">
@@ -44,57 +46,105 @@ It provides real-time, historical, and forecasted data on the carbon and water f
 
 ## Using the dashboard, API and MCP server
 
-The [dashboard](https://dashboard.wattnet.eu) is open to everyone, free of charge, and requires no registration. The API and the MCP server need a Wattnet account. Registering is free and needs no approval, and a new account starts at the Free access level. You create credentials in the [developer portal](https://developers.wattnet.eu), and the same credential works for the API, the MCP server, the Python client and the Home Assistant integration. Applications that connect to the MCP server can also sign you in with your account.
+The dashboard is open to everyone, free of charge and requires no registration. The API and the MCP server require a Wattnet account. Registering is free and does not normally require approval, and new accounts start at the Free access level. You create credentials in the [developer portal](https://developers.wattnet.eu). A credential belongs to an account and gives access to the API and, where supported, the MCP server and the official client integrations. Applications connecting to the MCP server may also authenticate through the Wattnet account.
 
-What you can do depends on your access level: Free, Research, Enterprise, or Custom by agreement. Each level sets the number of credentials, the zones and time range of a query, the history and endpoints available, and the request limits. These are defined in the [User Access Policy](https://docs.wattnet.eu/user-guide/access/user-access-policy/), which forms part of these terms. If the two differ, these terms prevail. Higher levels are granted by affiliation, research activity or other criteria we determine, and may require verification. You can ask for one in the developer portal, or [contact us](/contact) if you need something the standard levels do not cover.
+What you can do depends on your access level: Free, Research, Evaluation, Enterprise or Custom. Each level sets the permitted use, geographic scope, available history and endpoints, query limits and other technical restrictions. These conditions are set out in the [User Access Policy](https://docs.wattnet.eu/user-guide/access/user-access-policy/), which forms part of these terms. Where these terms and the User Access Policy differ, these terms prevail.
 
-Limits are counted per account, and all the credentials of an account share them. On top of those limits, we protect the Service against excessive, abusive or automated traffic, so a level is not an unconditional quota. Please don't try to get around any limit or protection, for example by opening several accounts for the same purpose, creating several credentials to multiply a limit, sharing credentials between unrelated people or organisations, or rotating IP addresses. Doing so affects the quality of the Service for everyone else relying on it. For the same reason, we may suspend or revoke access that is clearly being misused or that is negatively affecting the Service for other users.
+Enterprise and Custom access are provided under agreement, and Enterprise is a paid commercial service: the applicable price, scope and commercial conditions are those agreed with Wattnet. You can request Research or Evaluation access through the developer portal where available, or through our [contact page](/contact). If you need commercial access, a different geographic scope or conditions not covered by the standard levels, [contact Wattnet](/contact) to discuss an Enterprise or Custom agreement.
+
+## Access levels and permitted use
+
+<div class="my-8 border-l-2 border-secondary-300 dark:border-secondary-700 pl-4">
+
+### <svg class="inline-block w-4 h-4 mr-2 align-[-2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Free
+
+Free is intended for personal, educational, exploratory and other non-commercial use. A Free account is limited to one Wattnet bidding zone, which belongs to the account and is shared by all its credentials. When the first credential is created, Wattnet may suggest a zone based on the browser's timezone, and the user confirms or selects it. The zone may be changed through the developer portal at most once every 30 days, and additional changes may be requested from Wattnet.
+
+You may show Wattnet data in your own non-commercial applications and dashboards, with the credit described under [Attribution](#attribution). Apart from this, Free access does not permit commercial use, production use for a commercial service, redistribution of Wattnet data or bulk extraction.
+
+</div>
+
+<div class="my-8 border-l-2 border-secondary-300 dark:border-secondary-700 pl-4">
+
+### <svg class="inline-block w-4 h-4 mr-2 align-[-2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>Research
+
+Research is intended for academic and scientific research and other approved non-commercial research activities. It covers all the bidding zones Wattnet supports and gives access to historical and forecast data for research, within the limits of the Research level. It is free of charge, subject to eligibility and approval, and may require verification.
+
+Publication of research results is permitted, subject to the applicable attribution and licensing conditions. Research access does not permit commercial use, redistribution of Wattnet data or use of Wattnet as a commercial production data service.
+
+</div>
+
+<div class="my-8 border-l-2 border-secondary-300 dark:border-secondary-700 pl-4">
+
+### <svg class="inline-block w-4 h-4 mr-2 align-[-2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>Evaluation
+
+Evaluation is temporary access for an organisation or individual that wants to try Wattnet before deciding on a commercial service. It is free of charge, subject to eligibility and approval, and granted for a defined period. It gives more than Free does: up to five bidding zones, and further data and API functions to test. The user chooses the zones and can add zones up to that number, while replacing or removing a zone is done by Wattnet. Evaluation is subject to specific limits on requests, concurrency, query ranges and the total volume of data that may be retrieved.
+
+Evaluation is for testing and evaluation only. It must not be used in production, in a customer-facing service, to provide a revenue-generating service or as a temporary substitute for an Enterprise service. Nor may it be used to extract data in bulk, to create a substantial independent copy of Wattnet data or to redistribute that data to third parties.
+
+When the Evaluation period ends, the account automatically returns to the Free access level and all Free conditions and limits apply. The user may contact Wattnet to request an extension or to discuss Enterprise or Custom access. The end of an Evaluation period does not grant any right to use Wattnet commercially or in production under the Free level, and creating another account does not create an entitlement to another Evaluation period.
+
+</div>
+
+<div class="my-8 border-l-2 border-secondary-300 dark:border-secondary-700 pl-4">
+
+### <svg class="inline-block w-4 h-4 mr-2 align-[-2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>Enterprise
+
+Enterprise is intended for commercial and production use and is provided under a commercial contract, which defines the permitted use, technical conditions and geographic scope. The geographic scope is defined by countries: contracting a country provides access to all the Wattnet bidding zones associated with it, so users do not need to select individual zones. Wattnet maintains the mapping between countries and supported bidding zones.
+
+Requests to add, remove or otherwise change contracted countries must be made through Wattnet and may require a change to the agreement. Enterprise credentials must not be shared outside the organisation covered by the agreement.
+
+</div>
+
+<div class="my-8 border-l-2 border-secondary-300 dark:border-secondary-700 pl-4">
+
+### <svg class="inline-block w-4 h-4 mr-2 align-[-2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>Custom
+
+Custom access is provided under a specific agreement for needs the standard levels do not cover, such as redistribution rights, large data exports, a different geographic or data scope, specialised integrations or other technical limits. The agreement sets the permitted use and the conditions.
+
+</div>
+
+## Changes in use
+
+Your access level has to match how you actually use Wattnet. If your use changes materially and the new use requires a different access level or agreement, you must contact Wattnet before starting it. For example, moving from Free, Research or Evaluation use to commercial or production use requires appropriate commercial access, and Evaluation access must not be used to run a production service temporarily instead of obtaining that access. Wattnet may change, suspend or revoke access where the actual use no longer matches the applicable access level or agreement.
 
 ## Accounts and credentials
 
-When you register or ask for a higher level, we'd appreciate it if you could give us an accurate idea of how you intend to use the data, since this helps us understand who relies on the Service and plan its future accordingly. Please treat your credentials and tokens as you would any other secret:
+Limits are counted per account, and all the credentials of an account share its limits and access scope, so creating more credentials does not increase the quota or the geographic scope. Treat your credentials and tokens as confidential: do not publish them in repositories, applications or shared configuration where unauthorised people could obtain them, and do not share them between unrelated people or organisations. Notify Wattnet promptly if a credential or token is exposed or compromised, so that it can be revoked and replaced. You are responsible for the activity performed using your account and credentials, subject to applicable law.
 
-- Keep them confidential, and avoid sharing or publishing them anywhere they could be picked up by others, including code repositories and the configuration of shared AI tools.
-- Let us know promptly if one is ever exposed or compromised, so it can be revoked and replaced.
-- Reach out if your use case changes significantly, so we can make sure your access level still fits.
-
-The information you share with us when registering or requesting access is used only to manage your account and access, and to respond to your enquiry.
+How we handle your personal data is described in the [Privacy Policy](/privacy).
 
 ## Using Wattnet with AI agents
 
-The MCP server lets AI assistants and agents query Wattnet data on your behalf. The same terms and the same limits apply as for any other use of the Service, and the account and access level used are yours. In particular:
+The MCP server allows AI assistants and agents to query Wattnet data on your behalf. The same access levels, permitted uses, geographic restrictions and technical limits apply through MCP as through the REST API, and you are responsible for what an agent does with your account, credentials or authenticated session. Configure agents so that they do not generate unnecessary repeated or bulk requests and so that they respect the limits of your access level. Automated traffic that places excessive load on the Service may be blocked.
 
-- You are responsible for what an agent does with your credentials or your signed-in session, including the requests it sends.
-- Configure agents so that they don't loop or send bulk or repeated requests, and respect the limits of your level. Automated traffic that harms the Service may be blocked.
-- If an agent presents Wattnet data to you or to other people, it should credit Wattnet as described under Attribution, and shouldn't misrepresent the accuracy, source or freshness of the data.
-- AI-generated summaries or answers built on Wattnet data may contain mistakes. Check them against the original figures before relying on them.
+If an agent presents Wattnet data to you or to other people, the attribution requirements continue to apply. AI-generated answers can be wrong, so check anything important against the data itself.
 
 ## Attribution
 
-If you use Wattnet data in your own application, dashboard or AI agent, we'd appreciate a visible credit. A credit along these lines works well (for data released under CC BY 4.0, attribution is a condition of the license):
+Attribution is mandatory. Whenever you show, publish or share data obtained through the Service, or results based on it, you must identify the source clearly and visibly. For data served through the Service, use this attribution:
 
 > Data from Wattnet (wattnet.eu), a service of the Spanish National Research Council (CSIC), developed within the GreenDIGIT project (Horizon Europe, grant agreement No. 101131207).
 
-If you're citing Wattnet in academic work, please reference the paper describing its methodology instead:
+For academic publications, please also cite the paper describing the Wattnet methodology:
 
-> Castrillo Melguizo, M., Iglesias Blanco, J., Sáinz-Pardo Díaz, J., & López García, Á. (2026). _Wattnet: Matching Electricity Consumption with Low-Carbon, Low-Water Footprint Energy Supply_. Sustainable Computing: Informatics and Systems, 52, 101473. https://doi.org/10.1016/j.suscom.2026.101473
+> Castrillo Melguizo, M., Iglesias Blanco, J., Sáinz-Pardo Díaz, J., & López García, Á. (2026). *Wattnet: Matching Electricity Consumption with Low-Carbon, Low-Water Footprint Energy Supply*. Sustainable Computing: Informatics and Systems, 52, 101473. https://doi.org/10.1016/j.suscom.2026.101473
+
+Where a published Wattnet dataset is released under CC BY 4.0, attribution is also a condition of that licence, whose terms apply to that dataset.
 
 ## About the data
 
-Carbon and water footprint figures published through Wattnet are estimates, built from models and third-party sources such as ENTSO-E, Elexon, and EPIAS, and they can therefore contain errors, gaps, or delays that are outside our control. We do our best to keep the underlying pipelines accurate and up to date, but we don't guarantee that the data is complete, error-free, or continuously available.
+Carbon and water footprint figures published through Wattnet are estimates based on models, calculations and third-party sources such as ENTSO-E, Elexon and EPIAS, so they may contain errors, gaps or delays outside our control. We work to keep our data pipelines accurate and up to date, but we do not guarantee that the data is complete, error-free, continuously available or suitable for a particular purpose.
 
-Wattnet is provided as a research tool rather than a certified measurement service, and we are not responsible for decisions or actions taken on the basis of the data it provides. If you're relying on it for something important, such as a business, regulatory, or otherwise consequential decision, please validate the figures independently rather than relying on Wattnet as your sole source.
+Wattnet is a research and data service, not a certified measurement service. You are responsible for independently validating information that you use for important business, regulatory, operational or other consequential decisions.
 
-## Data and code licensing
+## Data licensing
 
-- **Data** served through the dashboard, API and MCP server isn't released under a separate open license. Your access to it is governed by these Terms, including the attribution and acceptable-use sections.
-- **Published datasets**: in the Wattnet datasets published on Zenodo, the data that Wattnet calculates (estimated values, flow-traced generation, shares, footprints, water impacts and environmental scores) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The license of each dataset applies to that copy of the data, even where the same values are also served by the API.
-- **Third-party data** from sources such as ENTSO-E, Elexon and EPIAS remains subject to the rights and conditions of those sources.
-- **Code**: the parts of the platform that are open source are published at [github.com/wattnet](https://github.com/wattnet) under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), a permissive open-source license, unless a specific repository states otherwise.
+Data served through the dashboard, API and MCP server is not released under the licence of any published Wattnet dataset merely by being accessible through the Service. Access to it is governed by these terms and the applicable access level or agreement. Published Wattnet datasets may be released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the licence stated for each of them applies to that particular dataset, even where some of the same values are also available through the Service. Third-party data and information obtained from sources such as ENTSO-E, Elexon and EPIAS remains subject to the rights, licences and conditions of those sources.
 
 ## Trademarks and intellectual property
 
-The name WATTNET and the Wattnet logo are registered trademarks of the Spanish National Research Council (CSIC), recorded with the European Union Intellectual Property Office (EUIPO): word mark [EUTM no. 019266832](https://euipo.europa.eu/eSearch/#details/trademarks/019266832) and logo mark [EUTM no. 019267422](https://euipo.europa.eu/eSearch/#details/trademarks/019267422). The Wattnet software is also protected as intellectual property of CSIC, and was deposited with Escrowsure by Vaultinum on 18 November 2026 (Software ref. 264/2026, deposit no. IDDN.ES.2.0033.4700074.0005.S6.X7.20268.0009.00000010).
+The name WATTNET and the Wattnet logo are registered trademarks of the Spanish National Research Council (CSIC), recorded with the European Union Intellectual Property Office (EUIPO): word mark [EUTM no. 019266832](https://euipo.europa.eu/eSearch/#details/trademarks/019266832) and logo mark [EUTM no. 019267422](https://euipo.europa.eu/eSearch/#details/trademarks/019267422). The Wattnet software is also protected as intellectual property of CSIC and was deposited with Escrowsure by Vaultinum on 18 November 2026 (Software ref. 264/2026, deposit no. IDDN.ES.2.0033.4700074.0005.S6.X7.20268.0009.00000010).
 
 <div class="not-prose flex justify-center my-6">
   <Image src={WattnetLogoLight} alt="Wattnet logo" class="h-48 w-auto dark:hidden" height={384} />
@@ -106,28 +156,20 @@ The name WATTNET and the Wattnet logo are registered trademarks of the Spanish N
   />
 </div>
 
-Using the Service does not give you any right over these trademarks, the logo or the software, other than the rights granted by these terms and by the open-source licenses of the software. In particular, the Apache License 2.0 does not grant any right to use the Wattnet name or logo. Please don't:
+Using the Service does not give you any ownership or other rights over these trademarks, the logo or the software, except for rights expressly granted by these terms.
 
-- Use "Wattnet", the logo or any confusingly similar name or sign as the name of your product, service, company, domain or social media account.
-- Use them in a way that implies your product is affiliated with, endorsed by, or built by us, unless we've specifically agreed to that.
-- Modify the logo or combine it with other marks.
-
-Referring to Wattnet to say where your data comes from, as described under Attribution, is always welcome. To ask for permission to use the name or logo in any other way, [contact us](/contact).
+Please do not use "Wattnet", the logo or a confusingly similar name or sign as the name of your product, service, company, domain or social media account, use them in a way that implies that your product is affiliated with, endorsed by or developed by Wattnet or CSIC without permission, or modify the logo or combine it with other marks in a way that suggests endorsement. Referring to Wattnet as the source of the data, as required under [Attribution](#attribution), does not need permission. [Contact Wattnet](/contact) if you would like to use the name or logo in any other way.
 
 ## Acceptable use
 
-To keep the Service usable and trustworthy for everyone, when using it we'd ask that you don't:
+You must not use the Service for illegal purposes, to infringe the rights of others or for a purpose that your access level or agreement does not permit, including any production, customer-facing, revenue-generating or other commercial use of Evaluation access. You must not present Wattnet data in a way that materially misrepresents its accuracy, source or freshness, or redistribute it where your access level or agreement does not permit that.
 
-- Use it for anything illegal or that infringes on the rights of others.
-- Present the data in a way that misrepresents its accuracy, source, or freshness.
-- Try to access parts of the system that fall outside the documented API and MCP interface.
-- Get around the limits of your access level or the protections of the Service.
-- Scrape or bulk-download data outside the API in ways that place unusual load on the Service.
+You must also not attempt to access systems or interfaces outside the documented Service, circumvent the limits of your access level or other protections of the Service, create several accounts or credentials to get around limits or access restrictions, share credentials between unrelated users or organisations, or scrape or bulk-download data in a way that places unusual load on the Service or circumvents the access limits. We may suspend or revoke access where there is clear misuse, an attempt to circumvent access controls or activity that materially affects the Service or other users.
 
 ## Changes
 
-We may update these terms, or the Service itself, as the project develops. New features, changed access conditions, discontinued endpoints, and similar adjustments are all part of running an active research platform. We'll try to flag anything significant when it happens, and we'll give notice of changes that materially affect existing users, including changes to the access levels and their limits, and the current version of these terms will always be available at [wattnet.eu/terms](/terms).
+Wattnet may change its software, data sources, supported zones, endpoints, data formats, documentation and access conditions. We will try to announce significant changes in advance where reasonably possible, and where a change materially affects existing access rights or conditions we will provide appropriate notice. The current version of these terms is always available at [wattnet.eu/terms](/terms).
 
-## Questions?
+## Questions
 
-If anything here is unclear, or you'd like to talk about a specific use case, reach out through our [contact page](/contact), or open an issue or a discussion on [GitHub](https://github.com/wattnet).
+If anything here is unclear, if you need to request Research or Evaluation access, or if you would like to discuss a commercial use case, write to us through our [contact page](/contact). Commercial users can use the same page to request an Enterprise quote or discuss a Custom agreement. For technical issues, you may also use the appropriate Wattnet GitHub repository or discussion channel.

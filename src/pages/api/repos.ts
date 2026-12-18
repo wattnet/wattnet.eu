@@ -49,22 +49,6 @@ async function checkPyPI(name: string): Promise<{ url: string; downloads: number
   }
 }
 
-async function checkDockerHub(name: string): Promise<{ url: string; pulls: number | null } | null> {
-  try {
-    const res = await fetch(`https://hub.docker.com/v2/repositories/${GITHUB_USERNAME}/${name}/`, {
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return {
-      url: `https://hub.docker.com/r/${GITHUB_USERNAME}/${name}`,
-      pulls: typeof data.pull_count === 'number' ? data.pull_count : null,
-    };
-  } catch {
-    return null;
-  }
-}
-
 async function fetchOpenPRs(repo: string, headers: Record<string, string>): Promise<number> {
   try {
     const res = await fetch(
@@ -81,18 +65,6 @@ async function fetchOpenPRs(repo: string, headers: Record<string, string>): Prom
 
 // Requires PACKAGES_TOKEN with read:packages scope.
 // Returns null (no button shown) if token is absent or package doesn't exist.
-async function checkGHCR(name: string, headers: Record<string, string>): Promise<string | null> {
-  try {
-    const res = await fetch(
-      `https://api.github.com/orgs/${GITHUB_USERNAME}/packages/container/${name}`,
-      { headers, signal: AbortSignal.timeout(TIMEOUT_MS) },
-    );
-    return res.ok ? `https://ghcr.io/${GITHUB_USERNAME}/${name}` : null;
-  } catch {
-    return null;
-  }
-}
-
 const WATCHED_WORKFLOWS = ['CI Publish', 'Release Please'];
 
 type WorkflowStatus =
@@ -168,23 +140,19 @@ export const GET: APIRoute = async () => {
 
     const repos = await Promise.all(
       filtered.map(async (r: any) => {
-        const [latest_release, open_prs, pypi, dockerhub, ghcr, coverage, workflows] =
+        const [latest_release, open_prs, pypi, coverage, workflows] =
           await Promise.all([
             fetchLatestRelease(r.name, ghHeaders),
             fetchOpenPRs(r.name, ghHeaders),
             checkPyPI(PYPI_NAMES[r.name] ?? r.name),
-            checkDockerHub(r.name),
-            PACKAGES_TOKEN ? checkGHCR(r.name, ghHeaders) : Promise.resolve(null),
             fetchCodecovCoverage(r.name),
             fetchWorkflowStatuses(r.name, ghHeaders),
           ]);
 
         const links: Record<string, string> = {};
         if (pypi) links.pypi = pypi.url;
-        if (ghcr) links.ghcr = ghcr;
-        if (dockerhub) links.dockerhub = dockerhub.url;
 
-        const downloads = sumDownloads(pypi?.downloads, dockerhub?.pulls);
+        const downloads = sumDownloads(pypi?.downloads);
 
         return {
           id: r.id,
@@ -195,7 +163,6 @@ export const GET: APIRoute = async () => {
           forks_count: r.forks_count,
           open_issues_count: r.open_issues_count,
           language: r.language,
-          license: r.license ? { name: r.license.name } : null,
           pushed_at: r.pushed_at,
           topics: r.topics || [],
           owner: { avatar_url: r.owner.avatar_url },
