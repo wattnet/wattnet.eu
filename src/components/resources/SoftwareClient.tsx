@@ -25,7 +25,6 @@ interface Repo {
   forks_count: number;
   open_issues_count: number;
   language: string | null;
-  license: { name: string } | null;
   pushed_at: string;
   topics: string[];
   owner: { avatar_url: string };
@@ -35,7 +34,7 @@ interface Repo {
   coverage: number | null;
   downloads: number | null;
   workflows: { name: string; status: string | null; url: string }[] | null;
-  links: { pypi?: string; dockerhub?: string; ghcr?: string } | null;
+  links: { pypi?: string } | null;
 }
 
 function formatDownloads(n: number): string {
@@ -135,27 +134,8 @@ function CodecovIcon() {
   );
 }
 
-function DockerIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-5 h-5 shrink-0"
-      viewBox="0 0 1251.74 754.67"
-      fill="currentColor"
-    >
-      <path d="m1077.76 0c-75.81 0-137.27 61.46-137.27 137.27-.01-75.81-61.47-137.27-137.28-137.27h-173.98v110.51c0 84.77 68.72 153.49 153.49 153.49h86.97v82.26h-84.37c-131.59 0-238.28-106.66-238.28-238.25v-108.01h-323.58c-123.42 0-223.46 100.03-223.46 223.43v307.8c0 123.4 100.04 223.43 223.46 223.43h561.87c123.42 0 223.46-100.03 223.46-223.43v-267.23h89.46c84.77 0 153.49-68.72 153.49-153.49v-110.51z" />
-    </svg>
-  );
-}
-
 const LINK_CONFIG = {
   pypi: { label: 'View on PyPI', icon: <PyPIIcon />, color: 'text-[#3775A9] dark:text-[#4B8BBE]' },
-  ghcr: {
-    label: 'View on GHCR',
-    icon: <Container size={16} className="shrink-0" />,
-    color: 'text-[#8250DF]',
-  },
-  dockerhub: { label: 'View on Docker Hub', icon: <DockerIcon />, color: 'text-[#6172FF]' },
 } as const;
 
 const BTN =
@@ -263,12 +243,6 @@ export default function SoftwareClient() {
                   <Code size={16} className="text-green-600 dark:text-green-400" />
                   {repo.language ?? 'Other'}
                 </span>,
-                repo.license && (
-                  <span key="license" className="flex items-center gap-1">
-                    <Scale size={16} className="text-purple-600 dark:text-purple-400" />
-                    {repo.license.name}
-                  </span>
-                ),
                 <span key="stars" className="flex items-center gap-1">
                   <Star size={16} className="text-yellow-600 dark:text-yellow-400" />
                   {repo.stargazers_count}
