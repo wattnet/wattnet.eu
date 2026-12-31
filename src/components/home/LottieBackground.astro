@@ -1,13 +1,15 @@
 <div id="lottie-container" class="lottie-container"></div>
 
 <script>
-  import lottie from 'lottie-web';
+  import lottie, { type AnimationItem } from 'lottie-web';
+
+  let anim: AnimationItem | undefined;
 
   function initLottie() {
     const container = document.getElementById('lottie-container');
-    if (!container) return;
+    if (!container || container.childElementCount) return;
 
-    const anim = lottie.loadAnimation({
+    anim = lottie.loadAnimation({
       container,
       renderer: 'svg',
       loop: false,
@@ -27,16 +29,20 @@
     let direction: 1 | -1 = 1;
     anim.addEventListener('complete', () => {
       direction = direction === 1 ? -1 : 1;
-      anim.setDirection(direction);
-      anim.play();
+      anim?.setDirection(direction);
+      anim?.play();
     });
   }
 
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(initLottie, { timeout: 2000 });
-  } else {
-    setTimeout(initLottie, 200);
-  }
+  // Module scripts run once under ClientRouter, so start and stop on each navigation
+  document.addEventListener('astro:page-load', () => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(initLottie, { timeout: 2000 });
+    } else {
+      setTimeout(initLottie, 200);
+    }
+  });
+  document.addEventListener('astro:before-swap', () => anim?.destroy());
 </script>
 
 <style>

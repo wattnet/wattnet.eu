@@ -224,11 +224,9 @@ const resolvedOgImage = ogImage ?? defaultOgImage;
         }, remaining);
       });
 
-      document.addEventListener('astro:before-swap', () => {
-        const pageWrapper = document.getElementById('page-wrapper');
-        if (pageWrapper) {
-          pageWrapper.classList.remove('page-loaded');
-        }
+      // Show the swapped page at once: the view transition already animates it
+      document.addEventListener('astro:after-swap', () => {
+        document.getElementById('page-wrapper')?.classList.add('page-loaded');
       });
     </script>
     <script src="../scripts/transitions.js"></script>
